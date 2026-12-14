@@ -1,0 +1,189 @@
+.services {
+  background: var(--primary);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex-direction: column;
+}
+.services {
+  padding: 120px 20px;
+
+  background: var(--primary);
+}
+
+.services h2 {
+  text-align: center;
+
+  font-size: 3rem;
+
+  color: whitesmoke;
+
+  margin-bottom: 80px;
+}
+
+.services-grid {
+  max-width: 1600px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns:
+      repeat(4, 1fr);
+
+  gap: 25px;
+}
+
+.service-card {
+  background: rgba(247, 239, 239, 0.897);;
+
+  border-radius: 24px;
+
+  padding: 30px;
+  padding-top: 70px;
+
+  min-height: 550px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  position: relative;
+
+  box-shadow:
+    0 12px 30px
+    rgba(0, 0, 0, 0.08);
+
+  transition: all 0.3s ease;
+}
+.services-grid {
+  max-width: 1700px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 25px;
+}
+.featured {
+  border: 2px solid var(--accent);
+
+  background:rgba(247, 239, 239, 0.897);
+}
+
+.recommended-badge {
+  position: absolute;
+
+  top: 20px;
+  right: 20px;
+
+  background: var(--accent-dark);
+
+  color: white;
+
+  padding: 6px 14px;
+
+  border-radius: 20px;
+
+  font-size: 0.8rem;
+
+  font-weight: 700;
+}
+.featured {
+  transform: scale(1.04);
+
+  border: 2px solid var(--accent);
+
+  position: relative;
+}
+.featured:hover {
+  transform:
+    scale(1.06)
+    translateY(-10px);
+}
+.featured-badge {
+  background: var(--accent-dark);
+
+  color: white;
+}
+.service-card h3 {
+  font-size: 1.8rem;
+
+  color:var(--accent-dark);
+
+  margin-bottom: 20px;
+}
+.service-description {
+  line-height: 1.8;
+
+  color: #666;
+
+  margin-bottom: 30px;
+}
+.service-card ul {
+  display: flex;
+
+  flex-direction: column;
+
+   gap: 15px;
+
+  margin-bottom: 40px;
+  
+}
+.service-btn {
+  margin-top: auto;
+}
+.service-card li {
+  color: #ba5559;
+
+  font-weight: 500;
+
+  line-height: 1.6;
+}
+.service-card:hover {
+  box-shadow:
+      0 25px 60px
+      rgba(0,0,0,0.12);
+}
+.service-btn {
+  background: var(--accent-dark);
+
+  color: white;
+
+  padding: 14px;
+
+  border-radius: 12px;
+
+  width: 100%;
+
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+.service-btn:hover {
+  background: var(--primary);
+}
+@media (max-width: 1200px) {
+
+  .services-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+}
+@media (max-width: 768px) {
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured {
+    transform: none;
+  }
+
+}
