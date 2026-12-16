@@ -1,19 +1,221 @@
 :root {
-  --primary: #bc8a8b;
-  --secondary: #eadcf857;
-
-  --surface: #f3b5f5;
-
-  --accent: #DC9E82;
-  --accent-dark: #C16E70;
-
-  --text: #151E3F;
-  --text-light: #ffffff;
-
-  --shadow:
-    0 10px 30px rgba(0, 0, 0, 0.08);
-
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   --radius: 20px;
-
   --navbar-height: 90px;
+}
+
+/* DARK THEME */
+
+[data-theme="dark"] {
+  --bg: #0F172A;
+  --surface: #1E293B;
+
+  --primary: #2563EB;
+  --primary-hover: #3B82F6;
+
+  --text: #F8FAFC;
+  --text-secondary: #CBD5E1;
+
+  --border: #334155;
+
+  /* Navbar */
+  --navbar-bg: rgba(30, 41, 59, 0.85);
+
+  /* HERO */
+--hero-glow: rgba(59, 130, 246, 0.15);
+--hero-highlight: #60A5FA;
+
+/* ABOUT SECTION */
+
+--tag-bg: rgba(59, 130, 246, 0.15);
+
+--card-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+/* PROJECTS SECTION */
+
+--project-video-bg: linear-gradient(
+  135deg,
+  rgba(37, 99, 235, 0.20),
+  rgba(59, 130, 246, 0.10)
+);
+
+--project-badge-bg: rgba(59, 130, 246, 0.15);
+/* SERVICES SECTION */
+
+--featured-bg: #243554;
+
+--featured-border: #3B82F6;
+--featured-shadow:
+  0 15px 40px rgba(59, 130, 246, 0.15);
+--card-bg: #1E293B;
+/* =====================================
+   PROFESSIONAL EXPERIENCE
+===================================== */
+
+--timeline-line-start: #2563EB;
+--timeline-line-end: #60A5FA;
+
+--timeline-dot: #3B82F6;
+--timeline-dot-border: #0F172A;
+
+--timeline-year-bg: rgba(59, 130, 246, 0.18);
+--timeline-year-text: #93C5FD;
+
+/* SIDEBAR */
+
+--sidebar-bg: #1E293B;
+
+--sidebar-link-bg: #273449;
+
+--sidebar-link-hover: #334766;
+
+--sidebar-border: #40516A;
+
+--sidebar-overlay: rgba(3, 7, 18, 0.70);
+
+/* NAVBAR MOTTO */
+
+--motto-color: #93C5FD;
+--motto-highlight:#F8FAFC;
+}
+[data-theme="dark"] .contact-card {
+  background: var(--bg);
+}
+
+
+/* =====================================
+   LIGHT THEME - SOFT WHITE
+===================================== */
+
+[data-theme="light"] {
+
+  /* =====================================
+     MAIN BACKGROUNDS
+  ===================================== */
+
+  --bg: #F5F6F8;
+  --surface: #EFF1F5;
+
+
+  /* =====================================
+     CARDS
+  ===================================== */
+
+  --card-bg: #F9FAFB;
+  --card-border: #C5CFDC;
+
+
+  /* =====================================
+     TEXT
+  ===================================== */
+
+  --text: #1E293B;
+  --text-secondary: #526174;
+
+
+  /* =====================================
+     BRAND COLORS
+  ===================================== */
+
+  --primary: #2563EB;
+  --primary-hover: #3B82F6;
+
+
+  /* =====================================
+     BORDERS
+  ===================================== */
+
+  --border: #D5DCE5;
+
+
+  /* =====================================
+     NAVBAR
+  ===================================== */
+
+  --navbar-bg: rgba(245, 246, 248, 0.92);
+
+
+  /* =====================================
+     HERO SECTION
+  ===================================== */
+
+  --hero-glow: rgba(37, 99, 235, 0.07);
+
+  --hero-highlight: #2563EB;
+
+
+  /* =====================================
+     ABOUT SECTION
+  ===================================== */
+
+  --tag-bg: rgba(37, 99, 235, 0.09);
+
+
+  /* =====================================
+     CARD SHADOWS
+  ===================================== */
+
+  --card-shadow:
+    0 8px 25px rgba(15, 23, 42, 0.09);
+
+  --card-hover-shadow:
+    0 15px 35px rgba(37, 99, 235, 0.15);
+
+
+  /* =====================================
+     PROJECTS SECTION
+  ===================================== */
+
+  --project-video-bg: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.10),
+    rgba(59, 130, 246, 0.05)
+  );
+
+  --project-badge-bg: rgba(37, 99, 235, 0.10);
+
+
+  /* =====================================
+     SERVICES SECTION
+  ===================================== */
+
+  --featured-bg: #E7EFFB;
+
+  --featured-border: #2563EB;
+
+  --featured-shadow:
+    0 15px 40px rgba(37, 99, 235, 0.12);
+
+
+  /* =====================================
+     PROFESSIONAL EXPERIENCE
+  ===================================== */
+
+  --timeline-line-start: #2563EB;
+
+  --timeline-line-end: #60A5FA;
+
+  --timeline-dot: #2563EB;
+
+  --timeline-dot-border: var(--bg);
+
+  --timeline-year-bg:
+    rgba(37, 99, 235, 0.12);
+
+  --timeline-year-text: #1D4ED8;
+/* SIDEBAR */
+
+--sidebar-bg: #EFF1F5;
+
+--sidebar-link-bg: #F9FAFB;
+
+--sidebar-link-hover: #E3EBF8;
+
+--sidebar-border: #C5CFDC;
+
+--sidebar-overlay: rgba(15, 23, 42, 0.45);
+
+/* NAVBAR MOTTO */
+
+--motto-color: #2563EB;
+--motto-highlight: #1E293B;
 }

@@ -1,3 +1,7 @@
+/* =====================================
+   NAVBAR
+===================================== */
+
 .navbar {
   position: fixed;
 
@@ -11,9 +15,14 @@
 
   height: 75px;
 
-  background: #c16e7069;
+  /* Theme background */
+  background: var(--navbar-bg);
 
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  /* Professional border */
+  border: 1px solid var(--border);
 
   border-radius: 18px;
 
@@ -26,7 +35,51 @@
   box-shadow: var(--shadow);
 
   z-index: 1000;
+
+  /* Smooth theme transition */
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+.theme-toggle {
+  width: 50px;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--surface);
+  color: var(--primary);
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  /* Bigger icon */
+  font-size: 17px;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--primary);
+  color: #FFFFFF;
+  transform: scale(1.08);
+}
+
+/* =====================================
+   LOGO
+===================================== */
 
 .logo {
   width: 60px;
@@ -42,6 +95,7 @@
 
   cursor: pointer;
 }
+
 .logo-image {
   width: 100%;
   height: 100%;
@@ -50,8 +104,123 @@
 
   border-radius: 50%;
 }
+
+/* =====================================
+   NAVBAR MOTTO
+===================================== */
+
+.navbar-motto {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  white-space: nowrap;
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+.navbar-motto span {
+  font-family: "Caveat", cursive;
+
+  font-size: 2.5rem;
+
+  font-weight: 600;
+
+  color: var(--motto-color);
+
+  letter-spacing: 0.5px;
+
+  display: inline-block;
+
+  transition: color 0.3s ease;
+
+  animation: mottoAppear 1.2s ease-out both;
+}
+
+/* ANIMATION */
+
+@keyframes mottoAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* =====================================
+   HAMBURGER MENU
+===================================== */
+
 .menu-btn {
   background: transparent;
-  color: var(--light);
+
+  border: none;
+
+  color: var(--text);
+
   font-size: 2rem;
+
+  cursor: pointer;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+/* Hover effect */
+
+.menu-btn:hover {
+  color: var(--primary);
+
+  transform: scale(1.1);
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    width: calc(100% - 30px);
+
+    top: 15px;
+
+    height: 70px;
+
+    padding: 0 20px;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .menu-btn {
+    font-size: 1.8rem;
+  }
+
+}
+@media (max-width: 768px) {
+  .navbar-motto {
+    display: none;
+  }
 }

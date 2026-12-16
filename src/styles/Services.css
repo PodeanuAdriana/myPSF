@@ -1,43 +1,70 @@
+/* =====================================
+   SERVICES SECTION
+===================================== */
+
 .services {
-  background: var(--primary);
+  padding: 120px 20px;
+
+
+  background: var(--bg);
+
 
   display: flex;
   justify-content: center;
   align-items: center;
 
   flex-direction: column;
-}
-.services {
-  padding: 120px 20px;
 
-  background: var(--primary);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
+
+
+/* =====================================
+   SERVICES TITLE
+===================================== */
 
 .services h2 {
   text-align: center;
 
   font-size: 3rem;
 
-  color: whitesmoke;
+  color: var(--text);
 
   margin-bottom: 80px;
+
+  transition: color 0.3s ease;
 }
 
-.services-grid {
-  max-width: 1600px;
 
-  margin: auto;
+/* =====================================
+   SERVICES GRID
+===================================== */
+
+.services-grid {
+  max-width: 1700px;
+
+  width: 100%;
+
+  margin: 0 auto;
 
   display: grid;
 
-  grid-template-columns:
-      repeat(4, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 
   gap: 25px;
 }
 
+
+/* =====================================
+   SERVICE CARD
+===================================== */
+
 .service-card {
-  background: rgba(247, 239, 239, 0.897);;
+  background: var(--card-bg);
+
+  border: 1px solid var(--card-border);
 
   border-radius: 24px;
 
@@ -47,34 +74,56 @@
   min-height: 550px;
 
   display: flex;
-
   flex-direction: column;
 
   position: relative;
 
-  box-shadow:
-    0 12px 30px
-    rgba(0, 0, 0, 0.08);
+  box-shadow: var(--card-shadow);
 
-  transition: all 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
-.services-grid {
-  max-width: 1700px;
 
-  margin: 0 auto;
 
-  display: grid;
+/* =====================================
+   SERVICE CARD HOVER
+===================================== */
 
-  grid-template-columns:
-    repeat(4, 1fr);
+.service-card:hover {
+  border-color: var(--primary);
 
-  gap: 25px;
+  box-shadow: var(--card-hover-shadow);
 }
+
+
+/* =====================================
+   FEATURED SERVICE CARD
+===================================== */
+
 .featured {
-  border: 2px solid var(--accent);
+  position: relative;
 
-  background:rgba(247, 239, 239, 0.897);
+  background: var(--featured-bg);
+
+  border: 2px solid var(--featured-border);
+
+  transform: scale(1.04);
 }
+
+
+/* Featured card hover */
+
+.featured:hover {
+  transform: scale(1.06) translateY(-10px);
+}
+
+
+/* =====================================
+   RECOMMENDED BADGE
+===================================== */
 
 .recommended-badge {
   position: absolute;
@@ -82,9 +131,9 @@
   top: 20px;
   right: 20px;
 
-  background: var(--accent-dark);
+  background: var(--primary);
 
-  color: white;
+  color: #FFFFFF;
 
   padding: 6px 14px;
 
@@ -94,66 +143,91 @@
 
   font-weight: 700;
 }
+
+
+/* =====================================
+   FEATURED BADGE
+===================================== */
 .featured {
-  transform: scale(1.04);
-
-  border: 2px solid var(--accent);
-
-  position: relative;
-}
-.featured:hover {
-  transform:
-    scale(1.06)
-    translateY(-10px);
+  box-shadow: var(--featured-shadow);
 }
 .featured-badge {
-  background: var(--accent-dark);
+  background: var(--primary);
 
-  color: white;
+  color: #FFFFFF;
 }
+
+
+/* =====================================
+   SERVICE TITLE
+===================================== */
+
 .service-card h3 {
   font-size: 1.8rem;
 
-  color:var(--accent-dark);
+  color: var(--primary);
 
   margin-bottom: 20px;
+
+  transition: color 0.3s ease;
 }
+
+
+/* =====================================
+   SERVICE DESCRIPTION
+===================================== */
+
 .service-description {
   line-height: 1.8;
 
-  color: #666;
+  color: var(--text-secondary);
 
   margin-bottom: 30px;
+
+  transition: color 0.3s ease;
 }
+
+
+/* =====================================
+   SERVICE FEATURES LIST
+===================================== */
+
 .service-card ul {
   display: flex;
 
   flex-direction: column;
 
-   gap: 15px;
+  gap: 15px;
 
   margin-bottom: 40px;
-  
 }
-.service-btn {
-  margin-top: auto;
-}
+
+
+/* =====================================
+   SERVICE LIST ITEMS
+===================================== */
+
 .service-card li {
-  color: #ba5559;
+  color: var(--text-secondary);
 
   font-weight: 500;
 
   line-height: 1.6;
-}
-.service-card:hover {
-  box-shadow:
-      0 25px 60px
-      rgba(0,0,0,0.12);
-}
-.service-btn {
-  background: var(--accent-dark);
 
-  color: white;
+  transition: color 0.3s ease;
+}
+
+
+/* =====================================
+   SERVICE BUTTON
+===================================== */
+
+.service-btn {
+  margin-top: auto;
+
+  background: var(--primary);
+
+  color: #FFFFFF;
 
   padding: 14px;
 
@@ -163,19 +237,41 @@
 
   font-weight: 600;
 
-  transition: 0.3s;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
+
+
+/* Service button hover */
+
 .service-btn:hover {
-  background: var(--primary);
+  background: var(--primary-hover);
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
 }
+
+
+/* =====================================
+   RESPONSIVE - TABLET
+===================================== */
+
 @media (max-width: 1200px) {
 
   .services-grid {
-    grid-template-columns:
-      repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
 }
+
+
+/* =====================================
+   RESPONSIVE - MOBILE
+===================================== */
+
 @media (max-width: 768px) {
 
   .services-grid {
@@ -184,6 +280,10 @@
 
   .featured {
     transform: none;
+  }
+
+  .featured:hover {
+    transform: translateY(-10px);
   }
 
 }
