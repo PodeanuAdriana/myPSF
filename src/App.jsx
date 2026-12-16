@@ -1,41 +1,88 @@
+import { useState } from "react";
+
 import "./App.css";
 
+// COMPONENTS
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 import ScrollToTop from "./components/ScrollToTop";
+import QuoteModal from "./components/QuoteModal";
 
+// SECTIONS
 import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Experience from "./sections/Experience";
 import Projects from "./sections/Projects";
 import Services from "./sections/Services";
 import Contact from "./sections/Contact";
-import { useState } from "react";
 
 function App() {
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const [quoteOpen, setQuoteOpen] = useState(false);
+
+  const [selectedService, setSelectedService] = useState("");
+
+  // Open modal with selected service
+  const openQuoteModal = (serviceTitle) => {
+    setSelectedService(serviceTitle);
+    setQuoteOpen(true);
+  };
+
+  // Close modal
+  const closeQuoteModal = () => {
+    setQuoteOpen(false);
+  };
 
   return (
     <>
-      <Navbar setSidebarOpen={setSidebarOpen} />
+
+      {/* NAVBAR */}
+
+      <Navbar
+        setSidebarOpen={setSidebarOpen}
+      />
+
+      {/* SIDEBAR */}
 
       <Sidebar
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
       />
 
+      {/* MAIN CONTENT */}
+
       <main>
+
         <Hero />
-        <About /> 
+
+        <About />
+
         <Projects />
-        <Services />
-       
+
+        <Services
+          onOpenQuote={openQuoteModal}
+        />
+
         <Experience />
-        <Contact/>
-        
+
+        <Contact />
+
       </main>
 
+      {/* SCROLL TO TOP */}
+
       <ScrollToTop />
+
+      {/* QUOTE MODAL */}
+
+      <QuoteModal
+        isOpen={quoteOpen}
+        onClose={closeQuoteModal}
+        selectedService={selectedService}
+      />
+
     </>
   );
 }

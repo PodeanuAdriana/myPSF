@@ -1,6 +1,5 @@
 import "../styles/Services.css";
 
-
 import { motion } from "framer-motion";
 
 const services = [
@@ -70,7 +69,7 @@ const services = [
   }
 ];
 
-function Services() {
+function Services({ onOpenQuote }) {
   return (
     <section
       id="services"
@@ -80,50 +79,62 @@ function Services() {
 
       <div className="services-grid">
 
-        {services.map((service, index) => (
+        {services.map((service) => (
 
-      <motion.div
-  key={index}
-  className={`service-card ${
-    service.featured
-      ? "featured"
-      : ""
-  }`}
-  whileHover={{
-    y: -15,
-    scale: 1.04
-  }}
-  transition={{
-    duration: 0.3
-  }}
->
-  {service.featured && (
-    <span className="recommended-badge">
-      Recomandat
-    </span>
-  )}
+          <motion.div
+            key={service.title}
+
+            className={`service-card ${
+              service.featured ? "featured" : ""
+            }`}
+
+            whileHover={{
+              y: -15,
+              scale: 1.04
+            }}
+
+            transition={{
+              duration: 0.3
+            }}
+          >
+
+            {/* RECOMMENDED BADGE */}
+
+            {service.featured && (
+              <span className="recommended-badge">
+                Recomandat
+              </span>
+            )}
+
+            {/* SERVICE TITLE */}
+
             <h3>{service.title}</h3>
+
+            {/* SERVICE DESCRIPTION */}
 
             <p className="service-description">
               {service.description}
             </p>
 
+            {/* SERVICE FEATURES */}
+
             <ul>
-
-              {service.features.map(
-                (feature) => (
-
-                  <li key={feature}>
-                    ★ {feature}
-                  </li>
-
-                )
-              )}
-
+              {service.features.map((feature) => (
+                <li key={feature}>
+                  ★ {feature}
+                </li>
+              ))}
             </ul>
-            <button className="service-btn">
-    Solicită ofertă
-  </button>
+
+            {/* OPEN QUOTE MODAL */}
+
+            <button
+              type="button"
+              className="service-btn"
+              onClick={() => onOpenQuote(service.title)}
+            >
+              Solicită ofertă
+            </button>
 
           </motion.div>
 

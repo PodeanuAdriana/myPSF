@@ -1,0 +1,341 @@
+/* =====================================
+   MODAL OVERLAY
+===================================== */
+
+.quote-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 10000;
+
+  background: rgba(3, 7, 18, 0.75);
+
+  backdrop-filter: blur(8px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  animation: quoteFadeIn 0.3s ease;
+}
+
+
+/* =====================================
+   MODAL CONTAINER
+===================================== */
+
+.quote-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 800px;
+
+  max-height: 90vh;
+  max-height: 90dvh;
+
+  overflow-y: auto;
+
+  background: var(--surface);
+
+  border: 1px solid var(--card-border);
+
+  border-radius: 25px;
+
+  padding: 40px;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.25);
+
+  animation: quoteSlideIn 0.4s ease;
+}
+
+
+/* =====================================
+   CLOSE BUTTON
+===================================== */
+
+.quote-close {
+  position: absolute;
+
+  top: 20px;
+  right: 20px;
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--card-bg);
+
+  color: var(--text);
+
+  border: 1px solid var(--card-border);
+
+  border-radius: 50%;
+
+  font-size: 1.2rem;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.quote-close:hover {
+  background: var(--primary);
+  color: #FFFFFF;
+
+  transform: rotate(90deg);
+}
+
+
+/* =====================================
+   MODAL HEADER
+===================================== */
+
+.quote-modal-header {
+  text-align: center;
+
+  margin-bottom: 35px;
+}
+
+.quote-tag {
+  display: inline-block;
+
+  padding: 8px 18px;
+
+  border-radius: 30px;
+
+  background: var(--tag-bg);
+
+  color: var(--primary);
+
+  font-weight: 600;
+
+  margin-bottom: 20px;
+}
+
+.quote-modal-header h2 {
+  font-size: 2.5rem;
+
+  color: var(--text);
+
+  margin-bottom: 15px;
+}
+
+.quote-modal-header p {
+  color: var(--text-secondary);
+
+  line-height: 1.7;
+}
+
+
+/* =====================================
+   FORM
+===================================== */
+
+.quote-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.quote-form-row {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 20px;
+}
+
+.quote-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  text-align: left;
+}
+
+.quote-field label {
+  color: var(--text);
+
+  font-size: 0.95rem;
+
+  font-weight: 600;
+}
+
+
+/* =====================================
+   FORM INPUTS
+===================================== */
+
+.quote-field input,
+.quote-field select,
+.quote-field textarea {
+  width: 100%;
+
+  padding: 14px 16px;
+
+  border-radius: 12px;
+
+  border: 1px solid var(--card-border);
+
+  background: var(--card-bg);
+
+  color: var(--text);
+
+  font-size: 1rem;
+
+  font-family: inherit;
+
+  outline: none;
+
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.quote-field input::placeholder,
+.quote-field textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+.quote-field input:focus,
+.quote-field select:focus,
+.quote-field textarea:focus {
+  border-color: var(--primary);
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.quote-field textarea {
+  resize: vertical;
+
+  min-height: 120px;
+}
+
+
+/* =====================================
+   SUBMIT BUTTON
+===================================== */
+
+.quote-submit {
+  width: 100%;
+
+  padding: 15px 25px;
+
+  border-radius: 12px;
+
+  background: var(--primary);
+
+  color: #FFFFFF;
+
+  font-size: 1.05rem;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.quote-submit:hover {
+  background: var(--primary-hover);
+
+  transform: translateY(-3px);
+}
+
+
+/* =====================================
+   SUCCESS MESSAGE
+===================================== */
+
+.quote-success {
+  text-align: center;
+
+  background: var(--card-bg);
+
+  padding: 30px;
+
+  border-radius: 15px;
+
+  border: 1px solid var(--card-border);
+}
+
+.quote-success h3 {
+  color: var(--primary);
+
+  margin-bottom: 15px;
+}
+
+.quote-success p {
+  color: var(--text-secondary);
+
+  margin-bottom: 25px;
+}
+
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes quoteFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes quoteSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .quote-modal {
+    padding: 30px 20px;
+  }
+
+  .quote-modal-header h2 {
+    font-size: 2rem;
+  }
+
+  .quote-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-overlay {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-overlay,
+  .quote-modal {
+    animation: none;
+  }
+}
