@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useEffect } from "react";
+import { testBackendConnection } from "./services/api";
 
 import "./App.css";
 
@@ -13,11 +15,23 @@ import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Experience from "./sections/Experience";
 import Projects from "./sections/Projects";
-import Services from "./sections/Services";
+// import Services from "./sections/Services";
 import Contact from "./sections/Contact";
 
 function App() {
+  useEffect(() => {
+  async function checkAPI() {
+    try {
+      const response = await testBackendConnection();
 
+      console.log("✅ Conexiune reușită:", response);
+    } catch (error) {
+      console.error("❌ Eroare conexiune API:", error);
+    }
+  }
+
+  checkAPI();
+}, []);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [quoteOpen, setQuoteOpen] = useState(false);

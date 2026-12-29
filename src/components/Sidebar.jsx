@@ -17,10 +17,10 @@ function Sidebar({ sidebarOpen, setSidebarOpen }) {
       title: "Proiecte",
       target: "projects"
     },
-    {
-      title: "Servicii",
-      target: "services"
-    },
+    // {
+    //   title: "Servicii",
+    //   target: "services"
+    // },
       {
     title: "Contact",
     target: "contact"

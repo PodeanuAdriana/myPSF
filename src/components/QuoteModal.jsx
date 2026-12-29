@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FaTimes } from "react-icons/fa";
-
+import { submitQuote } from "../services/api";
 import "../styles/QuoteModal.css";
 
 // INITIAL FORM DATA
@@ -28,7 +28,8 @@ function QuoteModal({ isOpen, onClose, selectedService = "" }) {
 
   const [formData, setFormData] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
-
+const [isSubmitting, setIsSubmitting] = useState(false);
+const [submitError, setSubmitError] = useState("");
   const closeButtonRef = useRef(null);
   const modalRef = useRef(null);
 
@@ -42,7 +43,8 @@ function QuoteModal({ isOpen, onClose, selectedService = "" }) {
       service: selectedService
     });
 
-    setSubmitted(false);
+   setSubmitError("");
+setIsSubmitting(false);
   }, [isOpen, selectedService]);
 
 
@@ -129,15 +131,37 @@ function QuoteModal({ isOpen, onClose, selectedService = "" }) {
 
   // HANDLE FORM SUBMISSION
 
-  const handleSubmit = (event) => {
+const handleSubmit = async (event) => {
+  event.preventDefault();
 
-    event.preventDefault();
+  if (isSubmitting) return;
 
-    // Demo only. Backend integration comes next.
-    console.log("Solicitare ofertă:", formData);
+  setIsSubmitting(true);
+  setSubmitError("");
 
-    setSubmitted(true);
-  };
+  try {
+    const result = await submitQuote(formData);
+
+    console.log("Răspuns API:", result);
+
+    if (result.success) {
+      setSubmitted(true);
+    } else {
+      throw new Error("API-ul nu a confirmat solicitarea.");
+    }
+
+  } catch (error) {
+    console.error("Eroare trimitere:", error);
+
+    setSubmitError(
+      error.message ||
+      "A apărut o eroare. Te rugăm să încerci din nou."
+    );
+
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
 
   // CLOSE MODAL
@@ -208,17 +232,15 @@ function QuoteModal({ isOpen, onClose, selectedService = "" }) {
           <div className="quote-success" role="status">
 
             <h3>
-              Formular completat!
-            </h3>
+  Solicitare trimisă!
+</h3>
 
-            <p>
-              Formularul a fost completat, dar solicitarea
-              nu a fost trimisă încă.
+<p>
+  Solicitarea ta a fost transmisă cu succes.
 
-              Conectarea la API-ul .NET va fi
-              implementată ulterior.
-            </p>
-
+  Îți mulțumesc pentru interes!
+  Te voi contacta în cel mai scurt timp.
+</p>
             <button
               type="button"
               className="quote-submit"
@@ -415,13 +437,27 @@ function QuoteModal({ isOpen, onClose, selectedService = "" }) {
 
 
             {/* SUBMIT BUTTON */}
-
+{submitError && (
+  <p
+    role="alert"
+    style={{
+      color: "#dc2626",
+      fontSize: "0.9rem",
+      textAlign: "center"
+    }}
+  >
+    {submitError}
+  </p>
+)}
             <button
-              type="submit"
-              className="quote-submit"
-            >
-              Trimite solicitarea
-            </button>
+  type="submit"
+  className="quote-submit"
+  disabled={isSubmitting}
+>
+  {isSubmitting
+    ? "Se trimite..."
+    : "Trimite solicitarea"}
+</button>
 
           </form>
 
