@@ -75,9 +75,9 @@ function App() {
 
         <Projects />
 
-        <Services
+        {/* <Services
           onOpenQuote={openQuoteModal}
-        />
+        /> */}
 
         <Experience />
 
